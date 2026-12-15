@@ -10,7 +10,7 @@
   <a href="https://github.com/Wopee-io/jira-qa-loop/actions/workflows/ci.yml"><img src="https://github.com/Wopee-io/jira-qa-loop/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="MIT licence"></a>
   <a href="https://www.npmjs.com/package/wopee-mcp"><img src="https://img.shields.io/npm/v/wopee-mcp?label=wopee-mcp" alt="wopee-mcp on npm"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-brightgreen.svg" alt="Node 20 or newer">
+  <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.6-brightgreen.svg" alt="Node 20.6 or newer">
 </p>
 
 <p align="center">
@@ -66,15 +66,15 @@ Same story, same tests. The delivery fee now comes off, and the ticket moves to 
 | File | What it does |
 | --- | --- |
 | [`skills/jira-qa-loop/SKILL.md`](skills/jira-qa-loop/SKILL.md) | The seven steps the agent follows, in Claude Code skill format. Read it, change it, make it yours. |
-| [`scripts/attach-run-evidence.mjs`](scripts/attach-run-evidence.mjs) | Uploads the run screenshots to the Jira work item through the Jira REST API. The Atlassian MCP server cannot attach files, and a Wopee.io screenshot link works for 1 hour. |
+| [`scripts/attach-run-evidence.mjs`](scripts/attach-run-evidence.mjs) | Uploads the run screenshots to the Jira work item through the Jira REST API. A Wopee.io screenshot link works for 1 hour, so the picture is copied onto the work item. The Atlassian tool `uploadAttachmentToJiraIssue` does the same without a Jira API token. |
 
 No dependencies. One skill, one small script, two MCP servers.
 
 ## Set up in 3 steps
 
-1. **Connect two MCP servers to your agent:** the Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`) and the Wopee.io MCP server ([`wopee-mcp`](https://www.npmjs.com/package/wopee-mcp) 1.46.1 or newer).
+1. **Connect two MCP servers to your agent:** the Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`, or `https://mcp.atlassian.com/v2/mcp?tools=all` to attach screenshots without a Jira API token) and the Wopee.io MCP server ([`wopee-mcp`](https://www.npmjs.com/package/wopee-mcp) 1.46.1 or newer).
 2. **Fill in the settings:** copy `.env.example` to `.env`. The Jira token is only for the script.
-3. **Add the skill:** copy `skills/jira-qa-loop` into your project's `.claude/skills/`.
+3. **Add the skill and the script:** copy `skills/jira-qa-loop` into your project's `.claude/skills/` and `scripts/attach-run-evidence.mjs` into its `scripts/`.
 
 Then ask:
 
@@ -90,17 +90,17 @@ No Wopee.io project yet? Start at [wopee.io](https://wopee.io).
 node --env-file=.env scripts/attach-run-evidence.mjs --issue DEMO-4 --runs <executedTestCaseUuid>,<executedTestCaseUuid>
 ```
 
-`--dry-run --out shots` downloads the screenshots without touching Jira. Node 20 or newer. Tests: `npm test`.
+`--dry-run --out shots` downloads the screenshots without touching Jira. Node 20.6 or newer. Tests: `npm test`.
 
 ## What the agent will not do
 
 - It does not close the ticket. "QA passed" is as far as it goes; a person decides what happens next.
-- It does not hide a run that did not finish or was marked for review. The comment says so, as in round 2 above, where the screenshots were then checked by hand.
+- It does not hide a run that did not finish or was marked for review. The comment says so. In round 2 above the screenshots were checked by hand before the status moved, and the comment says that. The skill leaves that decision to you: the agent does not overrule such a mark on its own.
 - It does not edit an old result. Every round gets a new comment, so the history stays on the ticket.
 
 ## Status
 
-This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page).
+This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures and the video predate the test names `DEMO-4 AC1` and the file names `DEMO-4-run-<id>.jpg` that the skill now uses.
 
 ## Licence
 

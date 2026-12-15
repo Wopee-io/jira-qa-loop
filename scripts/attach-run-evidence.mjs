@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Attaches the screenshots of Wopee.io test runs to a Jira work item.
 //
-// Why a script: the Atlassian MCP server can comment, label and move a work item, but it cannot
-// upload a file. A Wopee.io screenshot link opens for 1 hour only, so the picture has to be copied
-// onto the ticket. This does it through the Jira REST API. Node 20 or newer, no dependencies.
+// Why a script: a Wopee.io screenshot link opens for 1 hour only, so the picture has to be copied
+// onto the ticket. This does it in one command through the Jira REST API. The Atlassian MCP tool
+// uploadAttachmentToJiraIssue is the route without a Jira API token. Node 20.6 or newer, no
+// dependencies.
 //
 //   node scripts/attach-run-evidence.mjs --issue DEMO-4 --runs <uuid>,<uuid> [--dry-run] [--out dir]
 //

@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "description": "Test a Jira story with Wopee.io and put the verdict back on the ticket",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=20.6" },
   "scripts": { "test": "node --test scripts/attach-run-evidence.test.mjs" }
 }
