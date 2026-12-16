@@ -100,7 +100,7 @@ node --env-file=.env scripts/attach-run-evidence.mjs --issue DEMO-4 --runs <exec
 
 ## Status
 
-This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures and the video predate the test names `DEMO-4 AC1` and the file names `DEMO-4-run-<id>.jpg` that the skill now uses.
+This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures and the video predate the titled test names (`DEMO-4 AC1: The Vanishing Delivery Fee`) and the file names `DEMO-4-run-<id>.jpg` that the skill now uses.
 
 ## Licence
 
