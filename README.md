@@ -51,7 +51,7 @@ The promo code is accepted, but nothing comes off the total. Wopee.io catches it
 
 | What Wopee.io saw in the browser | What landed on the ticket |
 | :---: | :---: |
-| <img src="docs/img/app-failed.png" alt="Checkout order summary: promo FREESHIP shows minus 0 dollars and the total stays 17.44" width="300"> | <img src="docs/img/jira-failed.png" alt="Jira comment: 0 of 3 acceptance criteria passed, with one row per criterion" width="430"> |
+| <img src="docs/img/app-failed.png" alt="Checkout order summary: promo FREESHIP shows minus 0 dollars and the total stays 17.44" width="300"> | <img src="docs/img/jira-failed.png" alt="Jira comment: 1 of 3 acceptance criteria passed, with one row per criterion, the run link and the attached screenshot name" width="430"> |
 
 ### Round 2: after the fix, the retest passes
 
@@ -100,7 +100,7 @@ node --env-file=.env scripts/attach-run-evidence.mjs --issue DEMO-4 --runs <exec
 
 ## Status
 
-This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures and the video predate the test names `DEMO-4 AC1` and the file names `DEMO-4-run-<id>.jpg` that the skill now uses.
+This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The round 1 picture is from the recorded round of 16 Dec 2026, which uses the test names `DEMO-4 AC1` and the file names `DEMO-4-run-<id>.jpg` that the skill now uses. The round 2 picture, the story picture and the walkthrough video predate them.
 
 ## Licence
 
