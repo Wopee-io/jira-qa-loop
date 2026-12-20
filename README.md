@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="30 second walkthrough: the agent reads a Jira story, Wopee.io tests it, the verdict lands on the ticket" width="860">
+  <img src="docs/demo.gif" alt="35 second walkthrough: the agent reads a Jira story, Wopee.io tests it, the verdict lands on the ticket" width="860">
 </p>
 
 <p align="center">
-  <sub>30 second walkthrough, built from the screenshots of a real run. <a href="docs/demo.mp4">Download as MP4</a>.</sub>
+  <sub>35 second walkthrough, built from the screenshots of the recorded run of 16 Dec 2026. <a href="docs/demo.mp4">Download as MP4</a>.</sub>
 </p>
 
 ## One sentence in, a tested ticket out
@@ -51,7 +51,7 @@ The promo code is accepted, but nothing comes off the total. Wopee.io catches it
 
 | What Wopee.io saw in the browser | What landed on the ticket |
 | :---: | :---: |
-| <img src="docs/img/app-failed.png" alt="Checkout order summary: promo FREESHIP shows minus 0 dollars and the total stays 17.44" width="300"> | <img src="docs/img/jira-failed.png" alt="Jira comment: 0 of 3 acceptance criteria passed, with one row per criterion" width="430"> |
+| <img src="docs/img/app-failed.png" alt="Checkout order summary: promo FREESHIP shows minus 0 dollars and the total stays 17.44" width="300"> | <img src="docs/img/jira-failed.png" alt="Jira comment: 1 of 3 acceptance criteria passed, with one row per criterion, the run link and the attached screenshot name" width="430"> |
 
 ### Round 2: after the fix, the retest passes
 
@@ -95,12 +95,12 @@ node --env-file=.env scripts/attach-run-evidence.mjs --issue DEMO-4 --runs <exec
 ## What the agent will not do
 
 - It does not close the ticket. "QA passed" is as far as it goes; a person decides what happens next.
-- It does not hide a run that did not finish or was marked for review. The comment says so. In round 2 above the screenshots were checked by hand before the status moved, and the comment says that. The skill leaves that decision to you: the agent does not overrule such a mark on its own.
+- It does not hide a run that did not finish or was marked for review. The comment says so, and the skill leaves that decision to you: the agent does not overrule such a mark on its own.
 - It does not edit an old result. Every round gets a new comment, so the history stays on the ticket.
 
 ## Status
 
-This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures and the video predate the titled test names (`DEMO-4 AC1: The Vanishing Delivery Fee`) and the file names `DEMO-4-run-<id>.jpg` that the skill now uses.
+This is a demo, not a product. The loop was run end to end on the story shown above. The script is checked against Wopee.io with a dry run and 9 unit tests; its upload to Jira is covered by unit tests only, not yet by a real upload (the screenshots above were attached through the Jira page). The Atlassian tool `uploadAttachmentToJiraIssue` attached three screenshots to the same story on 15 Dec 2026. The pictures of both rounds, the story picture and the walkthrough video are from the recorded rounds of 16 Dec 2026, which use the file names `DEMO-4-run-<id>.jpg` that the skill now uses. The skill's titled test names (`DEMO-4 AC1: The Vanishing Delivery Fee`) came after those rounds, so the pictures and the video do not show them.
 
 ## Licence
 
